@@ -14,6 +14,11 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Extract project ZIP
+        run: |
+          unzip -q HooshinoHTMLBrowser_CloudBuild.zip -d extracted
+          cp -R extracted/. .
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
